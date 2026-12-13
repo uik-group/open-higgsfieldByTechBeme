@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["formidable", "sharp"],
 };
 
-// next-intl must be applied to the plain Next config first. withWorkflow then
-// wraps the resolved config and composes its webpack loader with next-intl's
-// webpack alias instead of being passed into the next-intl plugin as a config.
-export default withWorkflow(withNextIntl(nextConfig));
+const configuredNext = withNextIntl(nextConfig);
+
+// Hostinger uses the single-process local worker profile. The Workflow
+// compiler plugin is only required for Vercel's durable Workflow runtime.
+// Keeping it out of non-Vercel builds avoids plugin composition interfering
+// with next-intl's server request-config alias.
+export default process.env.VERCEL ? withWorkflow(configuredNext) : configuredNext;
