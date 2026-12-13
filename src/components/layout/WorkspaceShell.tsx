@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Cloud, Image as ImageIcon, Languages } from "lucide-react";
+import { Check, Cloud, Image as ImageIcon, Languages, LogOut } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -22,6 +22,14 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
     const t = useTranslations("workspace");
     const languages = useTranslations("languages");
     const inSettings = pathname.includes("/settings");
+    const isLoginPage = pathname.endsWith("/login");
+
+    async function logout() {
+        await fetch("/api/auth/logout", { method: "POST" });
+        window.location.assign(`/${locale}/login`);
+    }
+
+    if (isLoginPage) return <>{children}</>;
     const destinations = [
         { label: t("studio"), href: `/${locale}`, icon: ImageIcon, active: !inSettings },
         { label: t("providers"), href: `/${locale}/settings`, icon: Cloud, active: inSettings },
