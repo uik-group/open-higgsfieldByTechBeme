@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["formidable", "sharp"],
 };
 
-// Keep next-intl outermost so its webpack alias for next-intl/config
-// is applied after the workflow plugin composes the Next.js configuration.
-export default withNextIntl(withWorkflow(nextConfig));
+// next-intl must be applied to the plain Next config first. withWorkflow then
+// wraps the resolved config and composes its webpack loader with next-intl's
+// webpack alias instead of being passed into the next-intl plugin as a config.
+export default withWorkflow(withNextIntl(nextConfig));
