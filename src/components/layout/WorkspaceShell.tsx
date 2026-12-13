@@ -51,7 +51,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                         </Link>)}
                     </nav>
                     <div ref={setToolbarSlot} data-workspace-toolbar className="flex min-w-0 flex-1 items-center justify-end gap-1" />
-                    <div className="flex shrink-0 justify-end">
+                    <div className="flex shrink-0 items-center justify-end gap-1">\n                        <button type="button" onClick={logout} title="Sign out" aria-label="Sign out" className="flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted-foreground hover:bg-white/5 hover:text-white"><LogOut aria-hidden="true" className="size-4" /><span className="hidden sm:inline">Sign out</span></button>
                         <DropdownMenu><DropdownMenuTrigger aria-label={t("language")} title={t("language")} className="flex h-8 items-center gap-1 rounded-lg px-1.5 text-xs font-semibold text-muted-foreground hover:bg-white/5 hover:text-foreground sm:px-2"><Languages aria-hidden="true" className="hidden size-4 sm:block" />{localeLabels[locale as AppLocale]}</DropdownMenuTrigger>
                             <DropdownMenuContent container={header} align="end" className="w-44 p-1.5">
                                 {locales.map(code => <DropdownMenuItem key={code} render={<LocaleLink href={languageUrl} locale={code} />} className="min-h-11 rounded-lg px-3" aria-current={locale === code ? "true" : undefined}>{languages(code)}{locale === code && <Check aria-hidden="true" className="ml-auto size-4 text-primary" />}</DropdownMenuItem>)}
