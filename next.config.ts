@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { withWorkflow } from "workflow/next";
@@ -9,6 +10,13 @@ const nextConfig: NextConfig = {
   output: process.env.VERCEL ? undefined : "standalone",
   agentRules: false,
   serverExternalPackages: ["formidable", "sharp"],
+  webpack(config) {
+    config.resolve.alias = {
+      ...(config.resolve.alias ?? {}),
+      "next-intl/config": path.resolve(process.cwd(), "src/i18n/request.ts"),
+    };
+    return config;
+  },
 };
 
 export default withWorkflow(withNextIntl(nextConfig));
