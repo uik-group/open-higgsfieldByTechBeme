@@ -59,7 +59,11 @@ export function guardWorkspaceRequest(request: Request): Response | null {
     try { config = workspaceConfiguration(); }
     catch { return accessFailure("ERR_ACCESS_CONFIG", 503); }
     // Demo deployments expose the interface without allowing shared data changes.
-    if (config.demo) {\n        const path = new URL(request.url).pathname;\n        if (path === "/api/auth/login" || path === "/api/auth/logout") return null;\n        return SAFE_METHODS.has(request.method.toUpperCase()) ? null : accessFailure("ERR_DEMO_READ_ONLY", 403);\n    }
+    if (config.demo) {
+        const pathname = new URL(request.url).pathname;
+        if (pathname === "/api/auth/login" || pathname === "/api/auth/logout") return null;
+        return SAFE_METHODS.has(request.method.toUpperCase()) ? null : accessFailure("ERR_DEMO_READ_ONLY", 403);
+    }
     const url = new URL(request.url);
     if (!SAFE_METHODS.has(request.method.toUpperCase())) {
         const origin = request.headers.get("origin");
