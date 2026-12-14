@@ -139,7 +139,9 @@ export class GoogleProvider implements GenerationProvider {
 
     private async submitWithClient(ai: GoogleGenAI, request: ProviderGenerationRequest, timeout: number): Promise<ProviderSubmission> {
         if (request.mediaType === "image") {
-            if (this.id === "google-ai-studio") {
+            // Gemini 2.5 Flash Image does not support the Interactions API.
+            // Use GenerateContent for that model even when the connection is AI Studio.
+            if (this.id === "google-ai-studio" && request.providerModelId !== "gemini-2.5-flash-image") {
                 return { status: "COMPLETED", assets: await generateAiStudioImage(ai, request, timeout) };
             }
 
